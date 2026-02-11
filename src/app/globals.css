@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Marin-inspired color palette */
+  --color-ocean: #1B7FA3;
+  --color-ocean-dark: #15667F;
+  --color-ocean-light: #E8F4F8;
+  --color-sea-glass: #7EC8B5;
+  --color-sea-glass-light: #E5F5F0;
+  --color-gold: #F5B731;
+  --color-gold-light: #FEF3D6;
+  --color-tomato: #E05B3C;
+  --color-tomato-light: #FDEAE5;
+  --color-avocado: #6B8F3C;
+  --color-avocado-light: #EEF3E5;
+  --color-sand: #FAF5EE;
+  --color-fog: #FFFFFF;
+  --color-charcoal: #2D2D2D;
+  --color-charcoal-light: #6B6B6B;
+
+  /* Typography */
+  --font-heading: "DM Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Spacing & Radius */
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+  --radius-button: 8px;
+}
+
+/* Base styles */
+body {
+  background-color: var(--color-sand);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Star rating colors */
+.star-filled {
+  color: var(--color-gold);
+}
+
+.star-empty {
+  color: #D1D5DB;
+}
+
+/* Wave divider */
+.wave-divider {
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-divider::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: var(--color-sand);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+/* Category badge colors */
+.badge-produce { background-color: var(--color-avocado-light); color: var(--color-avocado); }
+.badge-baked-goods { background-color: var(--color-gold-light); color: #B8860B; }
+.badge-dairy { background-color: var(--color-ocean-light); color: var(--color-ocean); }
+.badge-meat { background-color: var(--color-tomato-light); color: var(--color-tomato); }
+.badge-seafood { background-color: var(--color-ocean-light); color: var(--color-ocean-dark); }
+.badge-flowers { background-color: #F5E6F0; color: #9B4D8A; }
+.badge-prepared-foods { background-color: var(--color-tomato-light); color: #C0392B; }
+.badge-beverages { background-color: var(--color-sea-glass-light); color: #2E7D5B; }
+.badge-specialty { background-color: var(--color-gold-light); color: #8B6914; }
+
+/* Leaflet map overrides */
+.leaflet-container {
+  border-radius: var(--radius-card);
+  z-index: 0;
+}

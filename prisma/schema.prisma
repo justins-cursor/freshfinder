@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  reviews      Review[]
+}
+
+model Market {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique
+  description String
+  address     String
+  city        String         @default("Marin County")
+  latitude    Float?
+  longitude   Float?
+  imageUrl    String?
+  website     String?
+  season      String
+  hours       MarketHour[]
+  vendors     MarketVendor[]
+  reviews     Review[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model MarketHour {
+  id        String @id @default(cuid())
+  marketId  String
+  market    Market @relation(fields: [marketId], references: [id], onDelete: Cascade)
+  dayOfWeek Int
+  openTime  String
+  closeTime String
+}
+
+model Vendor {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique
+  description String?
+  category    String
+  imageUrl    String?
+  website     String?
+  markets     MarketVendor[]
+}
+
+model MarketVendor {
+  id       String @id @default(cuid())
+  marketId String
+  market   Market @relation(fields: [marketId], references: [id], onDelete: Cascade)
+  vendorId String
+  vendor   Vendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@unique([marketId, vendorId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int
+  title     String
+  body      String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  marketId  String
+  market    Market   @relation(fields: [marketId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
